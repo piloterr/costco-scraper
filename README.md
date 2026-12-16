@@ -15,8 +15,8 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Costco Product API](#costco-product-api) | `/v2/costco/product` | 2 | Costco Product API |
-| [Costco Search API](#costco-search-api) | `/v2/costco/search` | 2 | Costco Search API |
+| [Costco Product API](#costco-product-api) | `/v2/costco/product` | 200 | Costco Product API |
+| [Costco Search API](#costco-search-api) | `/v2/costco/search` | 200 | Costco Search API |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Costco Product API: fetch full product page data from a product ID or URL across regional Costco sites. Returns pricing, availability, ratings, images and breadcrumbs via browser rendering.
 
-`GET | POST https://api.piloterr.com/v2/costco/product` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/costco/product` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -181,7 +181,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Costco Search API: search product listings by keyword or URL across 13 regional Costco sites. Returns prices, availability, review counts and pagination via browser rendering.
 
-`GET | POST https://api.piloterr.com/v2/costco/search` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/costco/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -358,7 +358,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/costco/product` **2**, `/v2/costco/search` **2**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/costco/product` **200**, `/v2/costco/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Costco API return?
 
