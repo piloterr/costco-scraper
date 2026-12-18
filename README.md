@@ -8,15 +8,15 @@
 
 The **Piloterr Costco Scraper API** lets you extract public data from Costco as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Costco Product API** — Costco Product API: fetch full product page data from a product ID or URL across regional Costco sites.
-- **Costco Search API** — Costco Search API: search product listings by keyword or URL across 13 regional Costco sites.
+- **Costco Product API** — Costco product API: get a product page from a product ID or URL on regional Costco sites, with price, availability, ratings, images and breadcrumbs.
+- **Costco Search API** — Costco search API: search products by keyword or URL across 13 regional Costco sites, with prices, availability, review counts and pagination.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Costco Product API](#costco-product-api) | `/v2/costco/product` | 200 | Costco Product API |
-| [Costco Search API](#costco-search-api) | `/v2/costco/search` | 200 | Costco Search API |
+| [Costco Product API](#costco-product-api) | `/v2/costco/product` | 200 | Costco product API |
+| [Costco Search API](#costco-search-api) | `/v2/costco/search` | 200 | Costco search API |
 
 ## Table of contents
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Costco Product API
 
-Costco Product API: fetch full product page data from a product ID or URL across regional Costco sites. Returns pricing, availability, ratings, images and breadcrumbs via browser rendering.
+Costco product API: get a product page from a product ID or URL on regional Costco sites, with price, availability, ratings, images and breadcrumbs.
 
 `GET | POST https://api.piloterr.com/v2/costco/product` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -179,7 +179,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Costco Search API
 
-Costco Search API: search product listings by keyword or URL across 13 regional Costco sites. Returns prices, availability, review counts and pagination via browser rendering.
+Costco search API: search products by keyword or URL across 13 regional Costco sites, with prices, availability, review counts and pagination.
 
 `GET | POST https://api.piloterr.com/v2/costco/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
