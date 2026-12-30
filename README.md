@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Costco Scraper API by Piloterr – scrape Costco data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=costco-scraper"><img src="images/banner.png" alt="Costco Scraper API by Piloterr – scrape Costco data as JSON" width="100%"></a>
 </p>
 
 # Costco Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=costco-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Costco Scraper API** lets you extract public data from Costco as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Costco Product API** — Costco product API: get a product page from a product ID or URL on regional Costco sites, with price, availability, ratings, images and breadcrumbs.
-- **Costco Search API** — Costco search API: search products by keyword or URL across 13 regional Costco sites, with prices, availability, review counts and pagination.
+- **Costco Product API** — Get a Costco product from its ID or URL on a regional site: name, brand, price, stock, rating, images and categories, for price monitoring.
+- **Costco Search API** — Search Costco by keyword or search URL on a regional site and get products with price, stock, review count, image and pagination.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Costco Product API](#costco-product-api) | `/v2/costco/product` | 200 | Costco product API |
-| [Costco Search API](#costco-search-api) | `/v2/costco/search` | 200 | Costco search API |
+| [Costco Product API](#costco-product-api) | `/v2/costco/product` | 200 | Get a Costco product from its ID or URL on a regional site |
+| [Costco Search API](#costco-search-api) | `/v2/costco/search` | 200 | Search Costco by keyword or search URL on a regional site and get products with price, stock, review count, image and pagination. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=costco-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Costco Product API
 
-Costco product API: get a product page from a product ID or URL on regional Costco sites, with price, availability, ratings, images and breadcrumbs.
+Get a Costco product from its ID or URL on a regional site: name, brand, price, stock, rating, images and categories, for price monitoring.
 
 `GET | POST https://api.piloterr.com/v2/costco/product` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,9 +55,9 @@ Costco product API: get a product page from a product ID or URL on regional Cost
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Costco product ID or full product URL. |
-| `region` | string | — | Regional Costco site. Accepts a region code (`us`, `fr`, `ca`, `uk`, …) or full host (`www.costco.fr`). Defaults to US (`www.costco.com`) when omitted. |
-| `return_page_source` | boolean | — | When `true`, return the raw HTML page source as `{"result": "..."}` instead of structured JSON. Defaults to `false`. |
+| `query` | string | ✅ | Numeric Costco product ID, or full URL of a product page on a regional Costco site. |
+| `region` | string | — | Country site used with a product ID: us (default), ca, uk, mx, kr, tw, jp, au, is, fr, es, nz, se, or a host such as www.costco.co.uk. A product URL sets the site itself. |
+| `return_page_source` | boolean | — | Returns the rendered HTML in a result field instead of the parsed JSON. Defaults to false. |
 
 ### Python example
 
@@ -161,25 +161,25 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `name` | string |  |
-| `brand` | string |  |
-| `price` | number |  |
-| `images` | string[] |  |
-| `rating` | number |  |
-| `region` | string |  |
-| `currency` | string |  |
-| `image_url` | string |  |
-| `product_id` | string |  |
-| `breadcrumbs` | string[] |  |
-| `description` | string |  |
-| `item_number` | string |  |
-| `availability` | string |  |
-| `review_count` | integer |  |
+| `url` | string | Canonical URL of the product page. |
+| `name` | string | Product name. |
+| `brand` | string | Brand of the product. |
+| `price` | number | Online price shown on the page. |
+| `images` | string[] | Image URLs of the product, possibly the same picture in several sizes. |
+| `rating` | number | Average customer rating. |
+| `region` | string | Host of the Costco site that was read. |
+| `currency` | string | Currency code of the price, such as USD or CAD. |
+| `image_url` | string | URL of the main product image. |
+| `product_id` | string | Costco product identifier. |
+| `breadcrumbs` | string[] | Category path of the product. |
+| `description` | string | Product features or description text. |
+| `item_number` | string | Item number printed by Costco for the product. |
+| `availability` | string | Stock status, such as in_stock or out_of_stock. |
+| `review_count` | integer | Number of customer ratings. |
 
 ## Costco Search API
 
-Costco search API: search products by keyword or URL across 13 regional Costco sites, with prices, availability, review counts and pagination.
+Search Costco by keyword or search URL on a regional site and get products with price, stock, review count, image and pagination.
 
 `GET | POST https://api.piloterr.com/v2/costco/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -187,10 +187,10 @@ Costco search API: search products by keyword or URL across 13 regional Costco s
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Search keyword or full regional search URL. |
-| `region` | string | — | Regional Costco site. Accepts a region code (`us`, `fr`, `ca`, `uk`, …) or full host (`www.costco.fr`). Defaults to US (`www.costco.com`) when omitted. |
-| `page` | number | — | 1-based page number override. Uses `currentPage` (most regions) or `page` (UK) when rebuilding pagination URLs. |
-| `return_page_source` | boolean | — | When `true`, return the raw HTML page source as `{"result": "..."}` instead of structured JSON. Defaults to `false`. |
+| `query` | string | ✅ | Keyword, or full URL of a search page on a regional Costco site. |
+| `region` | string | — | Country site of a keyword search: us (default), ca, uk, mx, kr, tw, jp, au, is, fr, es, nz, se, or a host such as www.costco.co.uk. A search URL sets the site itself. |
+| `page` | number | — | Result page, starting at 1. Replaces the page written in a search URL. |
+| `return_page_source` | boolean | — | Returns the rendered HTML in a result field instead of the parsed JSON. Defaults to false. |
 
 ### Python example
 
@@ -298,7 +298,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Products of the page, each with product_id, title, url, image_url, price, currency, review_count, availability and region. |
 | `results[].url` | string |  |
 | `results[].price` | number |  |
 | `results[].title` | string |  |
@@ -308,7 +308,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].product_id` | string |  |
 | `results[].availability` | string |  |
 | `results[].review_count` | integer |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages, next page URL or null, and region host. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.region` | string |  |
@@ -343,7 +343,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Costco plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Costco plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=costco-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -359,7 +359,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/costco/product` **200**, `/v2/costco/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/costco/product` **200**, `/v2/costco/search` **200**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=costco-scraper) for plans.
 
 ### What data does the Costco API return?
 
@@ -410,20 +410,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=costco-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=costco-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=costco-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=costco-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Costco is a trademark of its respective owner. This repository is not affiliated with or endorsed by Costco. Examples are released under the MIT license.</sub>
